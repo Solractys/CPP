@@ -3,36 +3,47 @@
 /*                                                        :::      ::::::::   */
 /*   WrongCat.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: csilva-s <csilva-s@student.42.fr>          +#+  +:+       +#+        */
+/*   By: csilva-s <csilva-s@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/30 14:11:34 by csilva-s          #+#    #+#             */
-/*   Updated: 2026/07/30 14:37:24 by csilva-s         ###   ########.fr       */
+/*   Created: 2026/07/29 01:18:27 by csilva-s          #+#    #+#             */
+/*   Updated: 2026/07/30 23:11:20 by csilva-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+
 #include "includes/WrongAnimal.hpp"
+#include "includes/WrongCat.hpp"
 
-WrongAnimal::WrongAnimal(){}
-
-WrongAnimal::WrongAnimal(const std::string type)
+WrongCat::WrongCat() : WrongAnimal()
 {
-		_type = type;
+	_type = "WrongCat";
+	std::cout << "WrongCat: Default constructor called." << std::endl;
 }
 
-WrongAnimal::WrongAnimal(const WrongAnimal& other)
+WrongCat::WrongCat(const std::string type) : WrongAnimal(type)
 {
-	if (this == &other)
-			return (*this);
-	_type = &other._type;
+	std::cout << "WrongCat: Default with string params constructor called." << std::endl;
 }
 
-WrongAnimal::WrongAnimal& operator =(const WrongAnimal& other)
+WrongCat::WrongCat(const WrongCat& other) : WrongAnimal(other)
 {
-	if (this == &other)
-		return (*this);
-	this = &other;
+	std::cout << "WrongCat: Copy constructor called." << std::endl;
+}
+
+WrongCat& WrongCat::operator =(const WrongCat& other)
+{
+	if (this != &other)
+		WrongAnimal::operator =(other);
+	std::cout << "WrongCat: Assignment copy constructor called." << std::endl;
 	return (*this);
 }
 
+WrongCat::~WrongCat()
+{
+	std::cout << "WrongCat: Destructor called." << std::endl;
+}
 
-WrongCat::~WrongCat() {}
+void	WrongCat::makeSound() const
+{
+	std::cout << "Meow! Meow!" << std::endl;
+}
