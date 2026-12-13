@@ -2,6 +2,7 @@ NAME = "Bureaucrat"
 
 CPP = c++
 CPP_FLAGS = -std=c++98 -Wall -Wextra -Werror
+DEP_FLAGS = -MMD -MP
 
 SRC = main.cpp \
 			Bureaucrat.cpp \
@@ -14,10 +15,10 @@ $(NAME): $(OBJ)
 	$(CPP) $(CPP_FLAGS) $(OBJ) -o $(NAME)
 
 %.o : %.cpp Bureaucrat.cpp
-	$(CPP) $(CPP_FLAGS) -c $< -o $@
+	$(CPP) $(CPP_FLAGS) $(DEP_FLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(OBJ)
+	rm -rf $(OBJ) *.d
 
 fclean: clean
 	rm $(NAME)
